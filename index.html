@@ -1,0 +1,3007 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>证件防盗水印 &amp; 身份证正反面 A4 复印件合成工具 · 纯本地零上传隐私打码</title>
+  <meta name="description" content="100% 纯本地浏览器运行的证件防盗水印、身份证正反面 1:1 真实比例 A4 复印件自动合成、黑白复印扫描滤镜与隐私涂抹打码工具。零网络上传、免开会员、断网可用，支持微信长按保存高清图与一键打印导出 PDF。" />
+  <meta name="keywords" content="证件防盗水印,身份证加水印,身份证正反面合成A4,身份证复印件生成,纯本地图片水印,离线证件打码,营业执照水印,隐私脱敏工具" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="证件防盗水印 &amp; 身份证正反面 A4 复印件合成工具（纯本地零上传）" />
+  <meta property="og:description" content="不上传任何服务器、断网可用：一键给身份证/营业执照/合同加防盗水印、正反面 1:1 合成 A4 黑白复印件、手指涂抹马赛克打码。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23059669'/%3E%3Cpath d='M32 12l18 7v13c0 12.2-7.7 22.8-18 26-10.3-3.2-18-13.8-18-26V19l18-7z' fill='%23ffffff' fill-opacity='.95'/%3E%3Cpath d='M25 32.5l5 5 10-10.5' stroke='%23059669' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --ink: #0f172a;
+      --ink-2: #334155;
+      --ink-3: #64748b;
+      --line: #e2e8f0;
+      --line-strong: #cbd5e1;
+      --brand: #059669;
+      --brand-hover: #047857;
+      --brand-soft: #ecfdf5;
+      --brand-border: #a7f3d0;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --amber-ink: #92400e;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+      --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.06), 0 6px 18px rgba(15, 23, 42, 0.04);
+      --shadow-stage: 0 10px 30px rgba(15, 23, 42, 0.10), 0 2px 6px rgba(15, 23, 42, 0.06);
+      --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "SF Mono", "Menlo", "Consolas", "Liberation Mono", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    /* ========= Top Header ========= */
+    .header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--brand);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);
+    }
+
+    .brand-text h1 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.2px;
+      line-height: 1.25;
+    }
+
+    .brand-text p {
+      font-size: 12px;
+      color: var(--ink-3);
+      line-height: 1.3;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .net-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .net-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--brand);
+    }
+
+    .tip-trigger-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--amber-border);
+      background: var(--amber-soft);
+      color: var(--amber-ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .tip-trigger-btn:hover {
+      background: #fef3c7;
+    }
+
+    .tip-trigger-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* ========= Trust Bar ========= */
+    .trust-bar {
+      background: var(--brand-soft);
+      border-bottom: 1px solid var(--brand-border);
+      color: #065f46;
+    }
+
+    .trust-bar-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 7px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .trust-main {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .trust-sub {
+      color: #047857;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    /* ========= Main Workspace Layout ========= */
+    .workspace {
+      max-width: 1360px;
+      margin: 14px auto 28px;
+      padding: 0 18px;
+      display: grid;
+      grid-template-columns: 448px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    /* ========= Left Control Column ========= */
+    .panel-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 14px 15px;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* Mode Tabs */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 11px;
+    }
+
+    .mode-tab {
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      padding: 9px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.25;
+      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .mode-tab small {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-3);
+      margin-top: 2px;
+    }
+
+    .mode-tab.active {
+      background: var(--surface);
+      color: var(--brand-hover);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.10);
+    }
+
+    .mode-tab.active small {
+      color: var(--brand);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .step-num {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: var(--brand-soft);
+      border: 1px solid var(--brand-border);
+      color: var(--brand-hover);
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Upload Widgets */
+    .upload-single-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .upload-drop {
+      flex: 1;
+      border: 1.5px dashed var(--line-strong);
+      background: var(--surface-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      position: relative;
+    }
+
+    .upload-drop:hover, .upload-drop.dragover {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    .upload-drop input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    .upload-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: #e2e8f0;
+      color: var(--ink-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 16px;
+    }
+
+    .upload-drop.has-file .upload-icon {
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+
+    .upload-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .upload-meta strong {
+      display: block;
+      font-size: 12.5px;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .upload-meta span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--ink-3);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .a4-upload-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .a4-slot {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .a4-slot-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--ink-2);
+      font-weight: 700;
+    }
+
+    .mini-btn {
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink-2);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .mini-btn:hover:not(:disabled) {
+      border-color: var(--ink-3);
+      background: var(--surface-subtle);
+    }
+
+    .mini-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .sample-row {
+      margin-top: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sample-btn {
+      flex: 1;
+      border: 1px solid var(--brand-border);
+      background: var(--brand-soft);
+      color: var(--brand-hover);
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background 0.15s ease;
+    }
+
+    .sample-btn:hover {
+      background: #d1fae5;
+    }
+
+    .filter-strip {
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-2);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-label input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--brand);
+      cursor: pointer;
+    }
+
+    .select-compact {
+      border: 1px solid var(--line-strong);
+      background: var(--surface-subtle);
+      color: var(--ink-2);
+      border-radius: 6px;
+      padding: 3px 7px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .error-banner {
+      display: none;
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--danger-soft);
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .error-banner.visible {
+      display: block;
+    }
+
+    /* Watermark Controls */
+    .text-input-wrap {
+      display: flex;
+      gap: 6px;
+    }
+
+    .wm-input {
+      flex: 1;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-subtle);
+      color: var(--ink);
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .wm-input:focus {
+      border-color: var(--brand);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+    }
+
+    .presets-grid {
+      margin-top: 8px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+
+    .preset-chip {
+      border: 1px solid var(--line);
+      background: var(--surface-subtle);
+      color: var(--ink-2);
+      border-radius: 7px;
+      padding: 5px 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: all 0.12s ease;
+    }
+
+    .preset-chip:hover {
+      border-color: var(--brand-border);
+      background: var(--brand-soft);
+      color: var(--brand-hover);
+    }
+
+    .preset-chip.active {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      color: var(--brand-hover);
+      font-weight: 700;
+    }
+
+    .wm-options-row {
+      margin-top: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .color-row {
+      margin-top: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .color-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    .color-swatches {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .color-swatch {
+      border: 1.5px solid var(--line-strong);
+      background: var(--surface);
+      border-radius: 999px;
+      padding: 3px 8px 3px 5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-2);
+      cursor: pointer;
+      transition: border-color 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .color-swatch.active {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      color: var(--brand-hover);
+      box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.14);
+    }
+
+    .swatch-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 1px solid rgba(15, 23, 42, 0.22);
+      flex-shrink: 0;
+    }
+
+    .sliders-grid {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px 12px;
+    }
+
+    .slider-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .slider-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--ink-2);
+      font-weight: 600;
+    }
+
+    .slider-val {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--brand-hover);
+      font-weight: 700;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--brand);
+      cursor: pointer;
+      height: 18px;
+    }
+
+    /* Privacy Mosaic / Redaction Brush */
+    .brush-toggle-btn {
+      width: 100%;
+      border: 1.5px solid var(--line-strong);
+      background: var(--surface-subtle);
+      color: var(--ink);
+      border-radius: var(--radius-md);
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .brush-toggle-btn:hover {
+      border-color: var(--brand);
+    }
+
+    .brush-toggle-btn.active {
+      border-color: var(--brand);
+      background: var(--brand);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(5, 150, 105, 0.25);
+    }
+
+    .brush-state-pill {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.08);
+      color: var(--ink-2);
+      font-weight: 700;
+    }
+
+    .brush-toggle-btn.active .brush-state-pill {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .brush-toolbar {
+      margin-top: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      background: var(--bg);
+      padding: 2px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      padding: 4px 8px;
+      border-radius: 5px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--brand-hover);
+      font-weight: 700;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    .brush-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ========= Right Preview & Export Stage ========= */
+    .stage-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      position: sticky;
+      top: 66px;
+    }
+
+    .stage-topbar {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--surface);
+    }
+
+    .stage-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .res-badge {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--line-strong);
+      color: var(--ink-2);
+    }
+
+    .demo-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-ink);
+    }
+
+    .stroke-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      border: 1px solid var(--brand-border);
+      color: var(--brand-hover);
+    }
+
+    .export-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-export {
+      border-radius: var(--radius-sm);
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      border: 1px solid var(--brand);
+      background: var(--brand);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-hover);
+      border-color: var(--brand-hover);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-subtle);
+      border-color: var(--ink-3);
+    }
+
+    .brush-active-tip {
+      display: none;
+      background: #065f46;
+      color: #ecfdf5;
+      padding: 6px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brush-active-tip.visible {
+      display: flex;
+    }
+
+    .canvas-viewport {
+      background-color: #e2e8f0;
+      background-image:
+        linear-gradient(45deg, #dce3ec 25%, transparent 25%),
+        linear-gradient(-45deg, #dce3ec 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #dce3ec 75%),
+        linear-gradient(-45deg, transparent 75%, #dce3ec 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+      padding: 20px;
+      min-height: 460px;
+      max-height: 670px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: auto;
+    }
+
+    #mainCanvas {
+      display: block;
+      max-width: 100%;
+      max-height: 626px;
+      width: auto;
+      height: auto;
+      background: #ffffff;
+      box-shadow: var(--shadow-stage);
+      border-radius: 3px;
+    }
+
+    #mainCanvas.brush-cursor {
+      cursor: crosshair;
+      touch-action: none;
+      outline: 2.5px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .stage-footer {
+      padding: 10px 16px;
+      border-top: 1px solid var(--line);
+      background: var(--surface-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+
+    /* ========= Page Footer ========= */
+    .page-footer {
+      max-width: 1360px;
+      margin: 0 auto 32px;
+      padding: 14px 18px 0;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--ink-3);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--ink-2);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--brand-hover);
+      text-decoration: underline;
+    }
+
+    /* ========= Toast Notification ========= */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 90;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ========= Modals ========= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 80;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border-radius: 16px;
+      max-width: 460px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+      border: 1px solid var(--line);
+    }
+
+    .modal-box.wide {
+      max-width: 560px;
+    }
+
+    .modal-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-head h3 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .modal-close {
+      border: 1px solid var(--line);
+      background: var(--surface-subtle);
+      color: var(--ink-2);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-body {
+      padding: 16px 18px 18px;
+    }
+
+    .longpress-guide {
+      background: var(--brand-soft);
+      border: 1px solid var(--brand-border);
+      color: #065f46;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .longpress-img-frame {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      text-align: center;
+    }
+
+    .longpress-img-frame img {
+      max-width: 100%;
+      max-height: 58vh;
+      height: auto;
+      display: inline-block;
+      border-radius: 4px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+      user-select: auto;
+      -webkit-user-select: auto;
+      -webkit-touch-callout: default;
+      pointer-events: auto;
+    }
+
+    .tip-qr-wrap {
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      margin: 12px 0;
+    }
+
+    .tip-qr-wrap img {
+      width: 220px;
+      height: 220px;
+      max-width: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 6px;
+      border: 1px solid var(--line);
+      display: inline-block;
+      user-select: auto;
+      -webkit-user-select: auto;
+      -webkit-touch-callout: default;
+      pointer-events: auto;
+    }
+
+    .cross-links-card {
+      margin-top: 12px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 12.5px;
+    }
+
+    .cross-links-card a {
+      color: var(--brand-hover);
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .cross-links-card a:hover {
+      text-decoration: underline;
+    }
+
+    /* Hidden Print Container in Screen View */
+    #printMount {
+      display: none;
+    }
+
+    /* ========= Responsive Mobile ========= */
+    @media (max-width: 980px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .stage-card {
+        position: static;
+      }
+      .canvas-viewport {
+        min-height: 320px;
+        max-height: none;
+        padding: 12px;
+      }
+      #mainCanvas {
+        max-height: 70vh;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .presets-grid, .a4-upload-grid, .sliders-grid {
+        grid-template-columns: 1fr;
+      }
+      .export-bar {
+        width: 100%;
+      }
+      .btn-export {
+        flex: 1;
+      }
+    }
+
+    /* ========= Dedicated Clean A4 Print Styles ========= */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        background: #ffffff !important;
+        overflow: hidden !important;
+      }
+
+      body > *:not(#printMount) {
+        display: none !important;
+      }
+
+      #printMount {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+
+      #printMount img {
+        max-width: 100% !important;
+        max-height: 100vh !important;
+        width: auto !important;
+        height: auto !important;
+        object-fit: contain !important;
+        display: block !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>证件防盗水印 &amp; 身份证正反面 A4 复印件合成工具</h1>
+          <p>免开办公会员 · 1:1 真实比例 A4 排版 · 隐私涂抹打码 · 单文件离线可用</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span class="net-pill" id="netStatusPill">
+          <span class="net-dot"></span>
+          <span id="netStatusText">纯本地 Canvas 渲染 · 0 字节外发</span>
+        </span>
+        <button type="button" class="tip-trigger-btn" id="headerTipBtn">
+          ☕ 省了会员费？请作者喝杯奶茶
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Zero-Upload Security Proof Bar -->
+  <div class="trust-bar">
+    <div class="trust-bar-inner">
+      <div class="trust-main">
+        <span>🔒 100% 本地浏览器处理 · 零网络上传 · 可断网或按 F12 查验无任何请求</span>
+      </div>
+      <div class="trust-sub">
+        所有图片仅在当前设备内存中通过 HTML5 Canvas 合成，关闭页面即刻销毁
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="workspace">
+
+    <!-- Left Controls -->
+    <section class="panel-stack" aria-label="参数设置区">
+
+      <!-- Mode Switcher -->
+      <div class="mode-tabs" role="tablist" aria-label="功能模式切换">
+        <button type="button" role="tab" class="mode-tab active" id="tabSingle" data-mode="single" aria-selected="true">
+          🪪 单图防盗水印 &amp; 隐私打码
+          <small>身份证 / 营业执照 / 毕业证 / 合同</small>
+        </button>
+        <button type="button" role="tab" class="mode-tab" id="tabA4" data-mode="a4" aria-selected="false">
+          📄 身份证正反面合成 A4 复印件
+          <small>1240×1754 标准 150DPI + 防盗水印</small>
+        </button>
+      </div>
+
+      <!-- Step 1: Image Upload & Document Filter -->
+      <div class="card">
+        <div class="section-head">
+          <div class="section-title">
+            <span class="step-num">1</span>
+            <span id="step1Title">上传证件或合同图片</span>
+          </div>
+          <button type="button" class="mini-btn" id="singleRotateBtn" title="顺时针旋转 90°">↻ 旋转 90°</button>
+        </div>
+
+        <!-- Mode A Upload -->
+        <div id="singleUploadPane">
+          <div class="upload-single-row">
+            <label class="upload-drop" id="singleDropZone">
+              <input type="file" id="singleFileInput" accept="image/*" />
+              <span class="upload-icon">📷</span>
+              <span class="upload-meta">
+                <strong id="singleFileName">点击选择或拖入证件照片</strong>
+                <span id="singleFileHint">支持 JPG / PNG / WebP，仅在本地内存读取</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Mode B Upload (Front + Back) -->
+        <div id="a4UploadPane" style="display: none;">
+          <div class="a4-upload-grid">
+            <div class="a4-slot">
+              <div class="a4-slot-bar">
+                <span>正面（人像面）</span>
+                <button type="button" class="mini-btn" id="rotateFrontBtn">↻ 旋转</button>
+              </div>
+              <label class="upload-drop" id="frontDropZone">
+                <input type="file" id="a4FrontInput" accept="image/*" />
+                <span class="upload-icon">👤</span>
+                <span class="upload-meta">
+                  <strong id="frontFileName">上传人像面</strong>
+                  <span id="frontFileHint">自动居中对齐</span>
+                </span>
+              </label>
+            </div>
+
+            <div class="a4-slot">
+              <div class="a4-slot-bar">
+                <span>反面（国徽面）</span>
+                <button type="button" class="mini-btn" id="rotateBackBtn">↻ 旋转</button>
+              </div>
+              <label class="upload-drop" id="backDropZone">
+                <input type="file" id="a4BackInput" accept="image/*" />
+                <span class="upload-icon">🏛️</span>
+                <span class="upload-meta">
+                  <strong id="backFileName">上传国徽面</strong>
+                  <span id="backFileHint">自动 1:1 比例排版</span>
+                </span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1-Click Virtual Sample Loader -->
+        <div class="sample-row">
+          <button type="button" class="sample-btn" id="loadSampleBtn">
+            🧪 加载示例证件图（虚拟样本）
+          </button>
+        </div>
+
+        <!-- B&W Photocopy Filter & A4 Card Scale -->
+        <div class="filter-strip">
+          <label class="check-label" title="模拟激光复印机高对比度黑白扫描效果">
+            <input type="checkbox" id="bwFilterToggle" />
+            <span>🖨️ 黑白复印件滤镜（激光扫描质感）</span>
+          </label>
+
+          <select id="a4ScaleSelect" class="select-compact" style="display: none;" aria-label="A4证件比例">
+            <option value="1">1:1 真实原件比例</option>
+            <option value="1.22">1.22× 适老放大版</option>
+          </select>
+        </div>
+
+        <div class="error-banner" id="uploadErrorBanner" role="alert"></div>
+      </div>
+
+      <!-- Step 2: Anti-Theft Watermark Controls -->
+      <div class="card">
+        <div class="section-head">
+          <div class="section-title">
+            <span class="step-num">2</span>
+            <span>防盗水印文案与样式</span>
+          </div>
+          <span style="font-size: 11.5px; color: var(--ink-3);">错位平铺防 PS 抹除</span>
+        </div>
+
+        <div class="text-input-wrap">
+          <input
+            type="text"
+            id="wmTextInput"
+            class="wm-input"
+            maxlength="80"
+            value="仅供入职办理使用，他用无效"
+            placeholder="输入防盗水印文字，例如：仅供租房签约使用，复印无效"
+            aria-label="防盗水印文字"
+          />
+        </div>
+
+        <div class="presets-grid" id="presetChipsGroup">
+          <button type="button" class="preset-chip active" data-text="仅供入职办理使用，他用无效">仅供入职办理使用，他用无效</button>
+          <button type="button" class="preset-chip" data-text="仅供租房签约使用，复印无效">仅供租房签约使用，复印无效</button>
+          <button type="button" class="preset-chip" data-text="仅供银行开户核验，他用无效">仅供银行开户核验，他用无效</button>
+          <button type="button" class="preset-chip" data-text="仅供实名认证使用，他用无效">仅供实名认证使用，他用无效</button>
+          <button type="button" class="preset-chip" data-text="仅供政务办事使用，复印无效">仅供政务办事使用，复印无效</button>
+          <button type="button" class="preset-chip" data-text="仅供业务审核使用，他用无效">仅供业务审核使用，他用无效</button>
+        </div>
+
+        <div class="wm-options-row">
+          <label class="check-label">
+            <input type="checkbox" id="wmDateCheckbox" checked />
+            <span id="wmDateLabel">双行水印（自动附加今日日期）</span>
+          </label>
+        </div>
+
+        <div class="color-row">
+          <span class="color-label">水印颜色</span>
+          <div class="color-swatches" id="wmColorGroup" role="radiogroup" aria-label="水印颜色">
+            <button type="button" class="color-swatch active" data-color="#dc2626" aria-checked="true">
+              <span class="swatch-dot" style="background: #dc2626;"></span>红
+            </button>
+            <button type="button" class="color-swatch" data-color="#383838" aria-checked="false">
+              <span class="swatch-dot" style="background: #383838;"></span>深灰
+            </button>
+            <button type="button" class="color-swatch" data-color="#1d4ed8" aria-checked="false">
+              <span class="swatch-dot" style="background: #1d4ed8;"></span>深蓝
+            </button>
+            <button type="button" class="color-swatch" data-color="#ffffff" aria-checked="false">
+              <span class="swatch-dot" style="background: #ffffff;"></span>纯白
+            </button>
+            <button type="button" class="color-swatch" data-color="#111111" aria-checked="false">
+              <span class="swatch-dot" style="background: #111111;"></span>黑
+            </button>
+          </div>
+        </div>
+
+        <div class="sliders-grid">
+          <div class="slider-item">
+            <div class="slider-top">
+              <label for="wmSizeSlider">字号大小</label>
+              <span class="slider-val" id="wmSizeVal">28px</span>
+            </div>
+            <input type="range" id="wmSizeSlider" min="14" max="64" step="1" value="28" />
+          </div>
+
+          <div class="slider-item">
+            <div class="slider-top">
+              <label for="wmAlphaSlider">透明度</label>
+              <span class="slider-val" id="wmAlphaVal">0.26</span>
+            </div>
+            <input type="range" id="wmAlphaSlider" min="0.08" max="0.65" step="0.01" value="0.26" />
+          </div>
+
+          <div class="slider-item">
+            <div class="slider-top">
+              <label for="wmAngleSlider">倾斜角度</label>
+              <span class="slider-val" id="wmAngleVal">-28°</span>
+            </div>
+            <input type="range" id="wmAngleSlider" min="-60" max="60" step="1" value="-28" />
+          </div>
+
+          <div class="slider-item">
+            <div class="slider-top">
+              <label for="wmGapSlider">疏密间距</label>
+              <span class="slider-val" id="wmGapVal">195px</span>
+            </div>
+            <input type="range" id="wmGapSlider" min="100" max="360" step="5" value="195" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Interactive Privacy Mosaic / Redaction Brush -->
+      <div class="card">
+        <div class="section-head">
+          <div class="section-title">
+            <span class="step-num">3</span>
+            <span>隐私脱敏打码画笔（鼠标 / 触屏）</span>
+          </div>
+          <span style="font-size: 11.5px; color: var(--ink-3);">不破坏上层水印</span>
+        </div>
+
+        <button type="button" class="brush-toggle-btn" id="mosaicToggleBtn" aria-pressed="false">
+          <span>🖍️ 涂抹打码（遮挡敏感数字）</span>
+          <span class="brush-state-pill" id="brushStateText">点击开启</span>
+        </button>
+
+        <div class="brush-toolbar">
+          <div class="seg-group" id="brushTypeGroup" role="group" aria-label="打码样式">
+            <button type="button" class="seg-btn active" data-btype="mosaic">像素马赛克</button>
+            <button type="button" class="seg-btn" data-btype="black">纯黑遮挡</button>
+          </div>
+
+          <div class="seg-group" id="brushSizeGroup" role="group" aria-label="画笔粗细">
+            <button type="button" class="seg-btn" data-bsize="18">细</button>
+            <button type="button" class="seg-btn active" data-bsize="28">中</button>
+            <button type="button" class="seg-btn" data-bsize="44">粗</button>
+          </div>
+
+          <div class="brush-actions">
+            <button type="button" class="mini-btn" id="undoMosaicBtn" disabled>↩️ 撤销上一笔</button>
+            <button type="button" class="mini-btn" id="clearMosaicBtn" disabled>清空打码</button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Right Preview & Export Stage -->
+    <section class="stage-card" aria-label="实时预览与导出区">
+      <div class="stage-topbar">
+        <div class="stage-info">
+          <span class="res-badge" id="canvasResBadge">1200 × 760 px</span>
+          <span class="demo-badge" id="demoSampleBadge">虚拟示例样本 · 上传图片即替换</span>
+          <span class="stroke-badge" id="strokeCountBadge" style="display: none;">已打码 0 笔</span>
+        </div>
+
+        <div class="export-bar">
+          <button type="button" class="btn-export btn-primary" id="exportPngBtn">
+            ⬇️ 下载高清 PNG
+          </button>
+          <button type="button" class="btn-export btn-secondary" id="exportLongPressBtn">
+            🖼️ 生成长按保存图（微信/手机端）
+          </button>
+          <button type="button" class="btn-export btn-secondary" id="exportPrintBtn">
+            🖨️ 直接打印 / 存为 PDF
+          </button>
+        </div>
+      </div>
+
+      <div class="brush-active-tip" id="brushActiveTip">
+        <span>🖍️ 已进入涂抹打码模式：在下方证件的身份证号、住址或手机号上按住拖动即可遮挡</span>
+        <button type="button" class="mini-btn" id="exitBrushQuickBtn" style="padding: 2px 8px;">完成打码</button>
+      </div>
+
+      <div class="canvas-viewport">
+        <canvas id="mainCanvas" width="1200" height="760"></canvas>
+      </div>
+
+      <div class="stage-footer">
+        <span>💡 防盗建议：水印文字宜斜跨证件主体与人像边缘，既防被他人冒用，又不遮挡核验关键文字。</span>
+        <span>零上传验证：断网后所有功能照常工作</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Page Footer -->
+  <footer class="page-footer">
+    <div>
+      纯前端单文件开源实用工具 · 浏览器本地合成 · 不收集任何个人证件信息
+    </div>
+    <div class="footer-links">
+      <button type="button" class="tip-trigger-btn" id="footerTipBtn">
+        ☕ 省了会员费？请作者喝杯奶茶
+      </button>
+      <a href="https://dandelion-promise520.github.io/" target="_blank" rel="noopener">🧰 2027 免费网页工具箱 ↗</a>
+      <a href="https://www.goofish.com/item?id=1110095075704" target="_blank" rel="noopener">📄 Word排版 / Excel表格 / Python脚本定制 ↗</a>
+    </div>
+  </footer>
+
+  <!-- Dedicated Print-Only Mount -->
+  <div id="printMount" aria-hidden="true">
+    <img id="printTargetImg" alt="证件打印件" />
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toastMsg" role="status" aria-live="polite"></div>
+
+  <!-- Modal 1: WeChat / Mobile Long-Press Save Image -->
+  <div class="modal-backdrop" id="saveImageModal" role="dialog" aria-modal="true" aria-labelledby="saveModalTitle">
+    <div class="modal-box wide">
+      <div class="modal-head">
+        <h3 id="saveModalTitle">🖼️ 长按保存高清成品图（微信 / 手机端适用）</h3>
+        <button type="button" class="modal-close" data-close-modal="saveImageModal" aria-label="关闭">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="longpress-guide">
+          📱 <strong>手机与微信内保存方式</strong>：请直接<strong>长按下方图片</strong>，选择「保存到相册」或「发送给朋友」即可（高清原图分辨率：<span id="saveModalResText">1200 × 760</span>）。
+        </div>
+        <div class="longpress-img-frame">
+          <img id="longPressImg" alt="已添加防盗水印的成品图" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Tip / Reward QR & Cross-Links -->
+  <div class="modal-backdrop" id="tipModal" role="dialog" aria-modal="true" aria-labelledby="tipModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="tipModalTitle">☕ 省了会员费？请作者喝杯奶茶</h3>
+        <button type="button" class="modal-close" data-close-modal="tipModal" aria-label="关闭">×</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 13px; color: var(--ink-2); line-height: 1.65;">
+          本工具<strong>永久免费、无弹窗广告、100% 纯本地零上传</strong>。如果帮你省下了 ¥19.9 办公软件会员费或跑打印店的时间，欢迎微信扫码或长按识别随心赞赏支持！
+        </p>
+        <div class="tip-qr-wrap">
+          <img id="tipQrImg" src="./reward-qr.jpg" alt="微信赞赏码" />
+          <div style="margin-top: 8px; font-size: 12px; color: var(--ink-3); font-weight: 600;">
+            微信扫一扫 / 手机长按识别赞赏码
+          </div>
+        </div>
+        <div class="cross-links-card">
+          <div style="font-weight: 700; color: var(--ink);">更多免费工具与定制办公服务：</div>
+          <a href="https://dandelion-promise520.github.io/" target="_blank" rel="noopener">
+            🧰 访问 2027 免费单文件实用工具箱（年会抽奖 / Excel 速查台 / 年度海报）↗
+          </a>
+          <a href="https://www.goofish.com/item?id=1110095075704" target="_blank" rel="noopener">
+            🛠️ 闲鱼人工接单：Word 论文标书排版 / Excel 函数看板 / Python 自动化脚本 ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ========= Constants =========
+      var A4_WIDTH = 1240;
+      var A4_HEIGHT = 1754; // 150 DPI exact A4 portrait (210mm x 297mm)
+      // Real Chinese 2nd-gen ID card: 85.6mm x 54.0mm on 210mm wide A4 -> 85.6 / 210 * 1240 = 505.45px -> 506 x 319
+      var ID_A4_BASE_W = 506;
+      var ID_A4_BASE_H = 319;
+      var MAX_SINGLE_DIM = 2600; // Prevent iOS WebView canvas memory crash on 24MP photos while keeping crisp HD
+
+      // ========= Date Formatter =========
+      function getTodayDateString() {
+        var now = new Date();
+        var y = now.getFullYear();
+        var m = String(now.getMonth() + 1).padStart(2, '0');
+        var d = String(now.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + d;
+      }
+
+      var TODAY_STR = getTodayDateString();
+
+      // ========= Application State =========
+      var state = {
+        mode: 'single', // 'single' | 'a4'
+        singleSource: null, // HTMLCanvasElement | HTMLImageElement
+        singleRotation: 0,  // 0, 90, 180, 270
+        singleIsSample: true,
+
+        a4FrontSource: null,
+        a4FrontRotation: 0,
+        a4BackSource: null,
+        a4BackRotation: 0,
+        a4IsSample: true,
+        a4Scale: 1,
+
+        bwFilter: false,
+
+        wmText: '仅供入职办理使用，他用无效',
+        wmWithDate: true,
+        wmColor: '#dc2626',
+        wmSize: 28,
+        wmAlpha: 0.26,
+        wmAngle: -28,
+        wmGap: 195,
+
+        brushEnabled: false,
+        brushType: 'mosaic', // 'mosaic' | 'black'
+        brushSize: 28,
+        strokes: {
+          single: [],
+          a4: []
+        },
+        activeStroke: null
+      };
+
+      // Offscreen stage caches for non-destructive 60fps brush + real-time watermark
+      var baseStageCanvas = document.createElement('canvas');
+      var baseStageCtx = baseStageCanvas.getContext('2d');
+
+      var mosaicPixelCanvas = document.createElement('canvas');
+      var mosaicPixelCtx = mosaicPixelCanvas.getContext('2d');
+
+      var maskStageCanvas = document.createElement('canvas');
+      var maskStageCtx = maskStageCanvas.getContext('2d');
+
+      var baseDirty = true;
+
+      // ========= DOM References =========
+      var mainCanvas = document.getElementById('mainCanvas');
+      var mainCtx = mainCanvas.getContext('2d');
+
+      var tabSingle = document.getElementById('tabSingle');
+      var tabA4 = document.getElementById('tabA4');
+      var step1Title = document.getElementById('step1Title');
+      var singleRotateBtn = document.getElementById('singleRotateBtn');
+      var singleUploadPane = document.getElementById('singleUploadPane');
+      var a4UploadPane = document.getElementById('a4UploadPane');
+      var a4ScaleSelect = document.getElementById('a4ScaleSelect');
+
+      var singleFileInput = document.getElementById('singleFileInput');
+      var singleDropZone = document.getElementById('singleDropZone');
+      var singleFileName = document.getElementById('singleFileName');
+      var singleFileHint = document.getElementById('singleFileHint');
+
+      var a4FrontInput = document.getElementById('a4FrontInput');
+      var a4BackInput = document.getElementById('a4BackInput');
+      var frontDropZone = document.getElementById('frontDropZone');
+      var backDropZone = document.getElementById('backDropZone');
+      var frontFileName = document.getElementById('frontFileName');
+      var backFileName = document.getElementById('backFileName');
+      var rotateFrontBtn = document.getElementById('rotateFrontBtn');
+      var rotateBackBtn = document.getElementById('rotateBackBtn');
+
+      var loadSampleBtn = document.getElementById('loadSampleBtn');
+      var bwFilterToggle = document.getElementById('bwFilterToggle');
+      var uploadErrorBanner = document.getElementById('uploadErrorBanner');
+
+      var wmTextInput = document.getElementById('wmTextInput');
+      var presetChipsGroup = document.getElementById('presetChipsGroup');
+      var wmDateCheckbox = document.getElementById('wmDateCheckbox');
+      var wmDateLabel = document.getElementById('wmDateLabel');
+      var wmColorGroup = document.getElementById('wmColorGroup');
+
+      var wmSizeSlider = document.getElementById('wmSizeSlider');
+      var wmAlphaSlider = document.getElementById('wmAlphaSlider');
+      var wmAngleSlider = document.getElementById('wmAngleSlider');
+      var wmGapSlider = document.getElementById('wmGapSlider');
+
+      var wmSizeVal = document.getElementById('wmSizeVal');
+      var wmAlphaVal = document.getElementById('wmAlphaVal');
+      var wmAngleVal = document.getElementById('wmAngleVal');
+      var wmGapVal = document.getElementById('wmGapVal');
+
+      var mosaicToggleBtn = document.getElementById('mosaicToggleBtn');
+      var brushStateText = document.getElementById('brushStateText');
+      var brushTypeGroup = document.getElementById('brushTypeGroup');
+      var brushSizeGroup = document.getElementById('brushSizeGroup');
+      var undoMosaicBtn = document.getElementById('undoMosaicBtn');
+      var clearMosaicBtn = document.getElementById('clearMosaicBtn');
+      var brushActiveTip = document.getElementById('brushActiveTip');
+      var exitBrushQuickBtn = document.getElementById('exitBrushQuickBtn');
+
+      var canvasResBadge = document.getElementById('canvasResBadge');
+      var demoSampleBadge = document.getElementById('demoSampleBadge');
+      var strokeCountBadge = document.getElementById('strokeCountBadge');
+
+      var exportPngBtn = document.getElementById('exportPngBtn');
+      var exportLongPressBtn = document.getElementById('exportLongPressBtn');
+      var exportPrintBtn = document.getElementById('exportPrintBtn');
+
+      var saveImageModal = document.getElementById('saveImageModal');
+      var longPressImg = document.getElementById('longPressImg');
+      var saveModalResText = document.getElementById('saveModalResText');
+
+      var tipModal = document.getElementById('tipModal');
+      var printTargetImg = document.getElementById('printTargetImg');
+      var toastMsg = document.getElementById('toastMsg');
+      var netStatusText = document.getElementById('netStatusText');
+
+      wmDateLabel.textContent = '双行水印（自动附加今日日期 ' + TODAY_STR + '）';
+
+      // ========= Network Status Indicator =========
+      function updateNetworkPill() {
+        if (navigator.onLine === false) {
+          netStatusText.textContent = '✅ 已断网离线运行中 · 100% 零外发';
+        } else {
+          netStatusText.textContent = '纯本地 Canvas 渲染 · 0 字节外发';
+        }
+      }
+      window.addEventListener('online', updateNetworkPill);
+      window.addEventListener('offline', updateNetworkPill);
+      updateNetworkPill();
+
+      // ========= Toast Helper =========
+      var toastTimer = null;
+      function showToast(text) {
+        toastMsg.textContent = text;
+        toastMsg.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastMsg.classList.remove('show');
+        }, 2800);
+      }
+
+      function showUploadError(msg) {
+        if (!msg) {
+          uploadErrorBanner.textContent = '';
+          uploadErrorBanner.classList.remove('visible');
+          return;
+        }
+        uploadErrorBanner.textContent = msg;
+        uploadErrorBanner.classList.add('visible');
+      }
+
+      // ========= Virtual Sample ID Card Generators (1200 x 760, 85.6:54 ratio) =========
+      function drawCardGuillocheBase(ctx, w, h) {
+        ctx.save();
+        var grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, '#f6fbfd');
+        grad.addColorStop(0.55, '#eef7fa');
+        grad.addColorStop(1, '#f4f9fc');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Subtle cyan guilloche wave mesh
+        ctx.strokeStyle = 'rgba(14, 116, 144, 0.065)';
+        ctx.lineWidth = 1.15;
+        for (var row = -40; row < h + 60; row += 22) {
+          ctx.beginPath();
+          for (var x = 0; x <= w; x += 16) {
+            var y = row + Math.sin((x + row * 0.6) * 0.022) * 9 + Math.cos(x * 0.011) * 4;
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+
+        // Card inner border
+        ctx.strokeStyle = 'rgba(15, 23, 42, 0.14)';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(1.5, 1.5, w - 3, h - 3);
+        ctx.restore();
+      }
+
+      function drawSpecimenBadge(ctx, x, y, text) {
+        ctx.save();
+        ctx.font = '700 21px "PingFang SC", "Microsoft YaHei", sans-serif';
+        var padX = 18;
+        var tw = ctx.measureText(text).width;
+        var bw = tw + padX * 2;
+        var bh = 38;
+        ctx.fillStyle = '#ecfdf5';
+        ctx.strokeStyle = '#059669';
+        ctx.lineWidth = 2;
+        roundRectPath(ctx, x, y, bw, bh, 19);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#047857';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, x + padX, y + bh / 2 + 1);
+        ctx.restore();
+      }
+
+      function roundRectPath(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      function createVirtualFrontCardCanvas() {
+        var w = 1200;
+        var h = 760;
+        var c = document.createElement('canvas');
+        c.width = w;
+        c.height = h;
+        var ctx = c.getContext('2d');
+
+        drawCardGuillocheBase(ctx, w, h);
+        drawSpecimenBadge(ctx, 74, 42, '示例证件样本 · 非真实证件');
+
+        // Field labels (classic ID cyan-blue)
+        var labelColor = '#0e7490';
+        var valueColor = '#0f172a';
+
+        ctx.textBaseline = 'alphabetic';
+
+        // Name
+        ctx.fillStyle = labelColor;
+        ctx.font = '700 27px "PingFang SC", "Microsoft YaHei", sans-serif';
+        ctx.fillText('姓  名', 82, 152);
+        ctx.fillStyle = valueColor;
+        ctx.font = '700 38px "PingFang SC", "Microsoft YaHei", sans-serif';
+        ctx.fillText('张明远（虚拟样本）', 206, 154);
+
+        // Gender & Ethnicity
+        ctx.fillStyle = labelColor;
+        ctx.font = '700 27px "PingFang SC", "Microsoft YaHei", sans-serif';
+        ctx.fillText('性  别', 82, 234);
+        ctx.fillText('民  族', 330, 234);
+        ctx.fillStyle = valueColor;
+        ctx.font = '600 33px "PingFang SC", "Microsoft YaHei", sans-serif';
+        ctx.fillText('男', 206, 235);
+        ctx.fillText('汉', 442, 235);
+
+        // Birth Date
+        ctx.fillStyle = labelColor;
+        ctx.font = '700 27px "PingFang SC", "Microsoft YaHei", sans-serif';
+        ctx.fillText('出  生', 82, 316);
+        ctx.fillText('年', 320, 316);
+        ctx.fillText('月', 432, 316);
+        ctx.fillText('日', 540, 316);
+
+        ctx.fillStyle = valueColor;
+        ctx.font = '600 33px "PingFang SC", "Microsoft YaHei", sans-serif';
+        ctx.fillText('1996', 206, 317);
+        ctx.fillText('08', 372, 317);
+        ctx.fillText('15', 484, 317);
+
+        // Address
+        ctx.fillStyle = labelColor;
+        ctx.font = '700 27px "PingFang SC", "Microsoft YaHei", sans-serif';
+        ctx.fillText('住  址', 82, 402);
+
+        ctx.fillStyle = valueColor;
+        ctx.font = '600 31px "PingFang SC", "Microsoft YaHei", sans-serif';
+        ctx.fillText('北京市海淀区中关村南大街 00 号', 206, 403);
+        ctx.fillText('科技示范园 8 号楼 1206 室（示例）', 206, 452);
+
+        // Avatar Portrait Illustration Box on Right
+        var px = 795;
+        var py = 118;
+        var pw = 310;
+        var ph = 386;
+        ctx.save();
+        roundRectPath(ctx, px, py, pw, ph, 16);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(14, 116, 144, 0.22)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.clip();
+
+        // Shoulders / Suit jacket
+        ctx.fillStyle = '#1e3a5f';
+        ctx.beginPath();
+        ctx.ellipse(px + pw / 2, py + ph + 12, 142, 118, 0, Math.PI, 0, false);
+        ctx.fill();
+
+        // Shirt V-collar
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.moveTo(px + pw / 2 - 34, py + ph - 95);
+        ctx.lineTo(px + pw / 2, py + ph - 32);
+        ctx.lineTo(px + pw / 2 + 34, py + ph - 95);
+        ctx.closePath();
+        ctx.fill();
+
+        // Neck
+        ctx.fillStyle = '#e8c39e';
+        ctx.fillRect(px + pw / 2 - 24, py + 225, 48, 48);
+
+        // Head
+        ctx.fillStyle = '#f1cfa9';
+        ctx.beginPath();
+        ctx.ellipse(px + pw / 2, py + 172, 66, 78, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Hair
+        ctx.fillStyle = '#1e293b';
+        ctx.beginPath();
+        ctx.ellipse(px + pw / 2, py + 126, 70, 44, 0, Math.PI, 0, false);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(px + pw / 2 - 48, py + 142, 22, 0, Math.PI * 2);
+        ctx.arc(px + pw / 2 + 48, py + 142, 22, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Minimal facial features (eyes + gentle smile)
+        ctx.fillStyle = '#1e293b';
+        ctx.beginPath();
+        ctx.arc(px + pw / 2 - 24, py + 172, 4.5, 0, Math.PI * 2);
+        ctx.arc(px + pw / 2 + 24, py + 172, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = '#9a6b4c';
+        ctx.lineWidth = 3;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.arc(px + pw / 2, py + 198, 16, 0.2 * Math.PI, 0.8 * Math.PI);
+        ctx.stroke();
+
+        // Bottom caption inside portrait box
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.68)';
+        ctx.fillRect(px, py + ph - 36, pw, 36);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 16px "PingFang SC", "Microsoft YaHei", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('虚拟人像示意 · 非真实照片', px + pw / 2, py + ph - 18);
+        ctx.restore();
+
+        // ID Number Row
+        ctx.fillStyle = labelColor;
+        ctx.font = '700 27px "PingFang SC", "Microsoft YaHei", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillText('公民身份号码', 82, 654);
+
+        ctx.fillStyle = valueColor;
+        ctx.font = '700 42px "SF Mono", "Menlo", "Consolas", monospace';
+        var sampleIdDigits = '110108199608158888';
+        var startX = 330;
+        for (var i = 0; i < sampleIdDigits.length; i++) {
+          ctx.fillText(sampleIdDigits.charAt(i), startX + i * 42, 658);
+        }
+
+        return c;
+      }
+
+      function createVirtualBackCardCanvas() {
+        var w = 1200;
+        var h = 760;
+        var c = document.createElement('canvas');
+        c.width = w;
+        c.height = h;
+        var ctx = c.getContext('2d');
+
+        drawCardGuillocheBase(ctx, w, h);
+
+        // Stylized Demo Shield Badge (Top Left)
+        var cx = 185;
+        var cy = 195;
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, 86, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(220, 38, 38, 0.08)';
+        ctx.fill();
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = '#dc2626';
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, 68, 0, Math.PI * 2);
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#d97706';
+        ctx.stroke();
+
+        ctx.fillStyle = '#dc2626';
+        ctx.font = '800 22px "PingFang SC", "Microsoft YaHei", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('虚拟证章', cx, cy - 10);
+        ctx.font = '700 16px "PingFang SC", "Microsoft YaHei", sans-serif';
+        ctx.fillText('DEMO ONLY', cx, cy + 16);
+        ctx.restore();
+
+        // Top Right Heading
+        drawSpecimenBadge(ctx, 745, 44, '示例证件样本 · 非真实证件');
+
+        ctx.fillStyle = '#0f172a';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'alphabetic';
+        ctx.font = '700 44px "Songti SC", "STSong", "SimSun", serif';
+        ctx.fillText('居 民 身 份 证（示例样本）', 685, 200);
+
+        ctx.fillStyle = '#475569';
+        ctx.font = '600 22px "PingFang SC", "Microsoft YaHei", sans-serif';
+        ctx.fillText('虚拟排版演示专用卡面 · 请上传您的真实证件照片替换', 685, 255);
+
+        // Divider line
+        ctx.strokeStyle = 'rgba(14, 116, 144, 0.22)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(100, 465);
+        ctx.lineTo(1100, 465);
+        ctx.stroke();
+
+        // Authority & Validity
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '700 29px "PingFang SC", "Microsoft YaHei", sans-serif';
+        ctx.fillText('签发机关', 230, 560);
+        ctx.fillText('有效期限', 230, 646);
+
+        ctx.font = '600 32px "PingFang SC", "Microsoft YaHei", sans-serif';
+        ctx.fillText('北京市公安局海淀分局（虚拟示例）', 410, 561);
+        ctx.font = '600 33px "SF Mono", "PingFang SC", sans-serif';
+        ctx.fillText('2020.08.15 - 2040.08.15', 410, 647);
+
+        return c;
+      }
+
+      // ========= Image Rotation & Normalization Helpers =========
+      function getRotatedDimensions(w, h, deg) {
+        var norm = ((deg % 360) + 360) % 360;
+        if (norm === 90 || norm === 270) {
+          return { width: h, height: w };
+        }
+        return { width: w, height: h };
+      }
+
+      function drawRotatedImageToCanvas(source, deg, maxDim) {
+        var sw = source.naturalWidth || source.width;
+        var sh = source.naturalHeight || source.height;
+        var rot = getRotatedDimensions(sw, sh, deg);
+        var targetW = rot.width;
+        var targetH = rot.height;
+
+        if (maxDim && (targetW > maxDim || targetH > maxDim)) {
+          var ratio = Math.min(maxDim / targetW, maxDim / targetH);
+          targetW = Math.round(targetW * ratio);
+          targetH = Math.round(targetH * ratio);
+        }
+
+        var out = document.createElement('canvas');
+        out.width = targetW;
+        out.height = targetH;
+        var ctx = out.getContext('2d');
+        ctx.save();
+        ctx.translate(targetW / 2, targetH / 2);
+        ctx.rotate((deg * Math.PI) / 180);
+
+        var norm = ((deg % 360) + 360) % 360;
+        var drawW = (norm === 90 || norm === 270) ? targetH : targetW;
+        var drawH = (norm === 90 || norm === 270) ? targetW : targetH;
+        ctx.drawImage(source, -drawW / 2, -drawH / 2, drawW, drawH);
+        ctx.restore();
+        return out;
+      }
+
+      // Authentic Laser-Photocopy B&W Filter (high-contrast clean paper look)
+      function applyLaserPhotocopyFilter(ctx, x, y, w, h) {
+        var imgData = ctx.getImageData(x, y, w, h);
+        var data = imgData.data;
+        for (var i = 0; i < data.length; i += 4) {
+          var lum = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+          // Crisp photocopy S-contrast curve: brightens paper background toward clean white & deepens text ink
+          var norm = (lum - 128) * 1.34 + 136;
+          if (norm < 0) norm = 0;
+          else if (norm > 255) norm = 255;
+          data[i] = norm;
+          data[i + 1] = norm;
+          data[i + 2] = norm;
+        }
+        ctx.putImageData(imgData, x, y);
+      }
+
+      // ========= Stage 1: Rebuild Base Document & Pre-compute Mosaic Grid =========
+      function rebuildBaseStage() {
+        if (state.mode === 'single') {
+          var src = state.singleSource;
+          if (!src) return;
+          var rotated = drawRotatedImageToCanvas(src, state.singleRotation, MAX_SINGLE_DIM);
+          baseStageCanvas.width = rotated.width;
+          baseStageCanvas.height = rotated.height;
+
+          baseStageCtx.fillStyle = '#ffffff';
+          baseStageCtx.fillRect(0, 0, rotated.width, rotated.height);
+          baseStageCtx.drawImage(rotated, 0, 0);
+
+          if (state.bwFilter) {
+            applyLaserPhotocopyFilter(baseStageCtx, 0, 0, rotated.width, rotated.height);
+          }
+        } else {
+          // Mode B: Crisp 1240 x 1754 150-DPI A4 Sheet
+          baseStageCanvas.width = A4_WIDTH;
+          baseStageCanvas.height = A4_HEIGHT;
+          baseStageCtx.fillStyle = '#ffffff';
+          baseStageCtx.fillRect(0, 0, A4_WIDTH, A4_HEIGHT);
+
+          var cardW = Math.round(ID_A4_BASE_W * state.a4Scale);
+          var cardH = Math.round(ID_A4_BASE_H * state.a4Scale);
+          var cardX = Math.round((A4_WIDTH - cardW) / 2);
+          var gapY = Math.round(135 * state.a4Scale);
+          var totalBlockH = cardH * 2 + gapY;
+          var topY = Math.round((A4_HEIGHT - totalBlockH) / 2) - 20;
+          var bottomY = topY + cardH + gapY;
+
+          drawCardOnA4Slot(baseStageCtx, state.a4FrontSource, state.a4FrontRotation, cardX, topY, cardW, cardH, '未上传正面（人像面）');
+          drawCardOnA4Slot(baseStageCtx, state.a4BackSource, state.a4BackRotation, cardX, bottomY, cardW, cardH, '未上传反面（国徽面）');
+        }
+
+        // Pre-compute crisp, anti-Depix high-visibility pixel mosaic buffer from baseStageCanvas
+        var bw = baseStageCanvas.width;
+        var bh = baseStageCanvas.height;
+        var blockPx = Math.max(12, Math.round(Math.max(bw, bh) / 80));
+        var smallW = Math.max(1, Math.ceil(bw / blockPx));
+        var smallH = Math.max(1, Math.ceil(bh / blockPx));
+
+        var srcData = baseStageCtx.getImageData(0, 0, bw, bh).data;
+        var tiny = document.createElement('canvas');
+        tiny.width = smallW;
+        tiny.height = smallH;
+        var tinyCtx = tiny.getContext('2d');
+        var tinyImg = tinyCtx.createImageData(smallW, smallH);
+        var td = tinyImg.data;
+
+        for (var gy = 0; gy < smallH; gy++) {
+          var y0 = gy * blockPx;
+          var y1 = Math.min(bh - 1, y0 + blockPx - 1);
+          var ym = (y0 + y1) >> 1;
+          for (var gx = 0; gx < smallW; gx++) {
+            var x0 = gx * blockPx;
+            var x1 = Math.min(bw - 1, x0 + blockPx - 1);
+            var xm = (x0 + x1) >> 1;
+
+            // 9-point sub-sampling inside block to detect high-contrast ink/digits
+            var coords = [
+              y0 * bw + x0, y0 * bw + xm, y0 * bw + x1,
+              ym * bw + x0, ym * bw + xm, ym * bw + x1,
+              y1 * bw + x0, y1 * bw + xm, y1 * bw + x1
+            ];
+            var sumR = 0, sumG = 0, sumB = 0;
+            var minLum = 255, maxLum = 0;
+            for (var s = 0; s < 9; s++) {
+              var idx = coords[s] * 4;
+              var pr = srcData[idx];
+              var pg = srcData[idx + 1];
+              var pb = srcData[idx + 2];
+              sumR += pr;
+              sumG += pg;
+              sumB += pb;
+              var lum = (pr * 77 + pg * 150 + pb * 29) >> 8;
+              if (lum < minLum) minLum = lum;
+              if (lum > maxLum) maxLum = lum;
+            }
+
+            var avgR = (sumR / 9) | 0;
+            var avgG = (sumG / 9) | 0;
+            var avgB = (sumB / 9) | 0;
+            // Deterministic spatial hash prevents Depix deconvolution recovery of digits
+            var hash = (((gx * 73856093) ^ (gy * 19349663)) >>> 0) % 100;
+
+            if (maxLum - minLum > 30) {
+              // High-contrast text/digit region: render distinct multi-tone privacy mosaic tiles
+              var tones = [78, 124, 168, 206];
+              var tVal = tones[(gx * 3 + gy * 5 + (hash % 4)) % 4];
+              avgR = tVal;
+              avgG = Math.min(255, tVal + 3);
+              avgB = Math.min(255, tVal + 7);
+            } else {
+              var jitter = (hash % 29) - 14;
+              avgR = Math.max(0, Math.min(255, avgR + jitter));
+              avgG = Math.max(0, Math.min(255, avgG + jitter));
+              avgB = Math.max(0, Math.min(255, avgB + jitter));
+            }
+
+            var outIdx = (gy * smallW + gx) * 4;
+            td[outIdx] = avgR;
+            td[outIdx + 1] = avgG;
+            td[outIdx + 2] = avgB;
+            td[outIdx + 3] = 255;
+          }
+        }
+
+        tinyCtx.putImageData(tinyImg, 0, 0);
+        mosaicPixelCanvas.width = bw;
+        mosaicPixelCanvas.height = bh;
+        mosaicPixelCtx.imageSmoothingEnabled = false;
+        mosaicPixelCtx.drawImage(tiny, 0, 0, smallW, smallH, 0, 0, bw, bh);
+
+        baseDirty = false;
+      }
+
+      function drawCardOnA4Slot(ctx, src, rotationDeg, x, y, slotW, slotH, emptyText) {
+        ctx.save();
+        var radius = 14;
+        if (!src) {
+          roundRectPath(ctx, x, y, slotW, slotH, radius);
+          ctx.fillStyle = '#f8fafc';
+          ctx.fill();
+          ctx.setLineDash([8, 6]);
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = '600 20px "PingFang SC", "Microsoft YaHei", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(emptyText, x + slotW / 2, y + slotH / 2);
+          ctx.restore();
+          return;
+        }
+
+        var rotated = drawRotatedImageToCanvas(src, rotationDeg, 1800);
+
+        // Temporary card canvas so B&W filter applies cleanly inside rounded ID boundaries
+        var cardTemp = document.createElement('canvas');
+        cardTemp.width = slotW;
+        cardTemp.height = slotH;
+        var cCtx = cardTemp.getContext('2d');
+        cCtx.fillStyle = '#ffffff';
+        cCtx.fillRect(0, 0, slotW, slotH);
+
+        // Fit inside ID card ratio preserving aspect (cover slight margin or contain cleanly)
+        var scale = Math.min(slotW / rotated.width, slotH / rotated.height);
+        var dw = Math.round(rotated.width * scale);
+        var dh = Math.round(rotated.height * scale);
+        var dx = Math.round((slotW - dw) / 2);
+        var dy = Math.round((slotH - dh) / 2);
+        cCtx.drawImage(rotated, dx, dy, dw, dh);
+
+        if (state.bwFilter) {
+          applyLaserPhotocopyFilter(cCtx, 0, 0, slotW, slotH);
+        }
+
+        // Subtle photocopy paper edge border & shadow
+        ctx.save();
+        ctx.shadowColor = 'rgba(15, 23, 42, 0.08)';
+        ctx.shadowBlur = 8;
+        ctx.shadowOffsetY = 2;
+        roundRectPath(ctx, x, y, slotW, slotH, radius);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.restore();
+
+        ctx.save();
+        roundRectPath(ctx, x, y, slotW, slotH, radius);
+        ctx.clip();
+        ctx.drawImage(cardTemp, x, y);
+        ctx.restore();
+
+        ctx.strokeStyle = 'rgba(15, 23, 42, 0.22)';
+        ctx.lineWidth = 1.5;
+        roundRectPath(ctx, x, y, slotW, slotH, radius);
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      // ========= Stage 2 & 3: Render Redaction Strokes + Tiled Diagonal Watermark =========
+      function renderAll() {
+        if (baseDirty) {
+          rebuildBaseStage();
+        }
+
+        var w = baseStageCanvas.width;
+        var h = baseStageCanvas.height;
+        if (!w || !h) return;
+
+        if (mainCanvas.width !== w || mainCanvas.height !== h) {
+          mainCanvas.width = w;
+          mainCanvas.height = h;
+        }
+
+        mainCtx.clearRect(0, 0, w, h);
+        mainCtx.drawImage(baseStageCanvas, 0, 0);
+
+        // Stage 2: Render non-destructive privacy strokes (mosaic + black bars)
+        var list = state.strokes[state.mode].slice();
+        if (state.activeStroke) {
+          list.push(state.activeStroke);
+        }
+
+        if (list.length > 0) {
+          renderStrokesLayer(mainCtx, list, w, h);
+        }
+
+        // Stage 3: Render full-canvas staggered diagonal anti-theft watermark
+        renderWatermarkLayer(mainCtx, w, h);
+
+        updateBadgesAndButtons();
+      }
+
+      function strokePathOnContext(ctx, stroke) {
+        var pts = stroke.points;
+        if (!pts || pts.length === 0) return;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = stroke.size;
+        ctx.beginPath();
+        if (pts.length === 1) {
+          ctx.moveTo(pts[0].x, pts[0].y);
+          ctx.lineTo(pts[0].x + 0.1, pts[0].y + 0.1);
+        } else {
+          ctx.moveTo(pts[0].x, pts[0].y);
+          for (var i = 1; i < pts.length; i++) {
+            ctx.lineTo(pts[i].x, pts[i].y);
+          }
+        }
+        ctx.stroke();
+      }
+
+      function renderStrokesLayer(targetCtx, strokes, w, h) {
+        var hasMosaic = false;
+        for (var i = 0; i < strokes.length; i++) {
+          if (strokes[i].type === 'mosaic') {
+            hasMosaic = true;
+            break;
+          }
+        }
+
+        if (hasMosaic) {
+          if (maskStageCanvas.width !== w || maskStageCanvas.height !== h) {
+            maskStageCanvas.width = w;
+            maskStageCanvas.height = h;
+          }
+          maskStageCtx.clearRect(0, 0, w, h);
+          maskStageCtx.globalCompositeOperation = 'source-over';
+          maskStageCtx.strokeStyle = '#000000';
+
+          for (var m = 0; m < strokes.length; m++) {
+            if (strokes[m].type === 'mosaic') {
+              strokePathOnContext(maskStageCtx, strokes[m]);
+            }
+          }
+
+          maskStageCtx.globalCompositeOperation = 'source-in';
+          maskStageCtx.drawImage(mosaicPixelCanvas, 0, 0);
+          maskStageCtx.globalCompositeOperation = 'source-over';
+
+          targetCtx.drawImage(maskStageCanvas, 0, 0);
+        }
+
+        // Solid black redaction strokes
+        targetCtx.save();
+        targetCtx.strokeStyle = '#0f172a';
+        for (var b = 0; b < strokes.length; b++) {
+          if (strokes[b].type === 'black') {
+            strokePathOnContext(targetCtx, strokes[b]);
+          }
+        }
+        targetCtx.restore();
+      }
+
+      function renderWatermarkLayer(ctx, w, h) {
+        var mainText = (state.wmText || '').trim();
+        if (!mainText && !state.wmWithDate) return;
+
+        // Scale typography gently relative to standard 1200px reference width so high-res photos look proportional
+        var scaleRef = Math.max(0.75, Math.min(2.2, Math.min(w, h) / 960));
+        if (state.mode === 'a4') {
+          scaleRef = 1.0; // Exact pixel control on 1240x1754 A4 sheet
+        }
+
+        var fontSize = Math.round(state.wmSize * scaleRef);
+        var subFontSize = Math.max(12, Math.round(fontSize * 0.78));
+        var gap = Math.round(state.wmGap * scaleRef);
+
+        ctx.save();
+        ctx.globalAlpha = state.wmAlpha;
+        ctx.fillStyle = state.wmColor;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        // If pure white watermark is selected, add a subtle dark halo so it stays legible on light areas too
+        if (state.wmColor.toLowerCase() === '#ffffff') {
+          ctx.shadowColor = 'rgba(15, 23, 42, 0.45)';
+          ctx.shadowBlur = 3;
+        }
+
+        ctx.font = '700 ' + fontSize + 'px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif';
+        var line1Width = mainText ? ctx.measureText(mainText).width : 0;
+
+        var dateLine = state.wmWithDate ? TODAY_STR : '';
+        var line2Width = 0;
+        if (dateLine) {
+          ctx.font = '700 ' + subFontSize + 'px "SF Mono", "PingFang SC", "Microsoft YaHei", sans-serif';
+          line2Width = ctx.measureText(dateLine).width;
+        }
+
+        var blockW = Math.max(line1Width, line2Width);
+        var stepX = Math.max(blockW + gap * 0.68, gap * 1.15);
+        var stepY = gap;
+
+        var diag = Math.ceil(Math.sqrt(w * w + h * h));
+
+        ctx.translate(w / 2, h / 2);
+        ctx.rotate((state.wmAngle * Math.PI) / 180);
+
+        var rowIdx = 0;
+        for (var y = -diag; y <= diag; y += stepY) {
+          var staggerOffset = (rowIdx % 2 === 1) ? stepX * 0.5 : 0;
+          for (var x = -diag; x <= diag; x += stepX) {
+            var cx = x + staggerOffset;
+            if (mainText && dateLine) {
+              ctx.font = '700 ' + fontSize + 'px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif';
+              ctx.fillText(mainText, cx, y - fontSize * 0.48);
+              ctx.font = '700 ' + subFontSize + 'px "SF Mono", "PingFang SC", "Microsoft YaHei", sans-serif';
+              ctx.fillText(dateLine, cx, y + fontSize * 0.56);
+            } else if (mainText) {
+              ctx.font = '700 ' + fontSize + 'px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif';
+              ctx.fillText(mainText, cx, y);
+            } else if (dateLine) {
+              ctx.font = '700 ' + subFontSize + 'px "SF Mono", "PingFang SC", "Microsoft YaHei", sans-serif';
+              ctx.fillText(dateLine, cx, y);
+            }
+          }
+          rowIdx++;
+        }
+
+        ctx.restore();
+      }
+
+      function updateBadgesAndButtons() {
+        var w = mainCanvas.width;
+        var h = mainCanvas.height;
+        if (state.mode === 'a4') {
+          canvasResBadge.textContent = 'A4 标准 150DPI · ' + w + ' × ' + h + ' px';
+        } else {
+          canvasResBadge.textContent = '高清画布 · ' + w + ' × ' + h + ' px';
+        }
+
+        var isSample = (state.mode === 'single') ? state.singleIsSample : state.a4IsSample;
+        demoSampleBadge.style.display = isSample ? 'inline-block' : 'none';
+
+        var count = state.strokes[state.mode].length;
+        undoMosaicBtn.disabled = count === 0;
+        clearMosaicBtn.disabled = count === 0;
+        if (count > 0) {
+          strokeCountBadge.style.display = 'inline-block';
+          strokeCountBadge.textContent = '已打码 ' + count + ' 笔';
+        } else {
+          strokeCountBadge.style.display = 'none';
+        }
+      }
+
+      // ========= File Reading (Fail-Fast Validation, Zero Upload) =========
+      function readLocalImageFile(file, onSuccess) {
+        showUploadError('');
+        if (!file) return;
+        if (!file.type || file.type.indexOf('image/') !== 0) {
+          showUploadError('文件格式不支持：请选择 JPG、PNG 或 WebP 等图片文件（当前文件：' + (file.name || '未知') + '）。');
+          return;
+        }
+
+        var reader = new FileReader();
+        reader.onerror = function () {
+          showUploadError('读取本地图片失败，请确认文件未损坏并重新选择。');
+        };
+        reader.onload = function (ev) {
+          var img = new Image();
+          img.onerror = function () {
+            showUploadError('浏览器无法解码该图片格式（若为 iPhone HEIC 原图，请先截图或转为 JPG/PNG 后导入）。');
+          };
+          img.onload = function () {
+            if (img.naturalWidth < 32 || img.naturalHeight < 32) {
+              showUploadError('图片尺寸过小（' + img.naturalWidth + '×' + img.naturalHeight + '），请选择清晰的证件照片。');
+              return;
+            }
+            onSuccess(img, file);
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      // ========= Mode Switching & Sample Loading =========
+      function setMode(nextMode) {
+        if (nextMode !== 'single' && nextMode !== 'a4') return;
+        state.mode = nextMode;
+
+        var isSingle = nextMode === 'single';
+        tabSingle.classList.toggle('active', isSingle);
+        tabSingle.setAttribute('aria-selected', isSingle ? 'true' : 'false');
+        tabA4.classList.toggle('active', !isSingle);
+        tabA4.setAttribute('aria-selected', !isSingle ? 'true' : 'false');
+
+        singleUploadPane.style.display = isSingle ? 'block' : 'none';
+        singleRotateBtn.style.display = isSingle ? 'inline-flex' : 'none';
+        a4UploadPane.style.display = isSingle ? 'none' : 'block';
+        a4ScaleSelect.style.display = isSingle ? 'none' : 'inline-block';
+
+        step1Title.textContent = isSingle ? '上传证件或合同图片' : '上传身份证正反面（自动 1:1 居中排版）';
+        loadSampleBtn.textContent = isSingle
+          ? '🧪 加载示例证件图（虚拟样本）'
+          : '🧪 加载示例正反面（虚拟样本）';
+
+        showUploadError('');
+        baseDirty = true;
+        renderAll();
+      }
+
+      function loadVirtualSampleForCurrentMode(announce) {
+        showUploadError('');
+        if (state.mode === 'single') {
+          state.singleSource = createVirtualFrontCardCanvas();
+          state.singleRotation = 0;
+          state.singleIsSample = true;
+          state.strokes.single = [];
+          singleDropZone.classList.remove('has-file');
+          singleFileName.textContent = '当前使用：虚拟证件样本（点击可替换）';
+          singleFileHint.textContent = '1200 × 760 高清示例 · 非真实证件';
+          singleFileInput.value = '';
+        } else {
+          state.a4FrontSource = createVirtualFrontCardCanvas();
+          state.a4FrontRotation = 0;
+          state.a4BackSource = createVirtualBackCardCanvas();
+          state.a4BackRotation = 0;
+          state.a4IsSample = true;
+          state.strokes.a4 = [];
+          frontDropZone.classList.remove('has-file');
+          backDropZone.classList.remove('has-file');
+          frontFileName.textContent = '虚拟人像面样本';
+          backFileName.textContent = '虚拟国徽面样本';
+          a4FrontInput.value = '';
+          a4BackInput.value = '';
+        }
+        baseDirty = true;
+        renderAll();
+        if (announce) {
+          showToast('🧪 已加载虚拟示例证件样本（非真实证件，可直接体验水印与涂抹打码）');
+        }
+      }
+
+      // Initialize both modes with virtual samples so instant tab-switching works out of the box
+      state.singleSource = createVirtualFrontCardCanvas();
+      state.a4FrontSource = createVirtualFrontCardCanvas();
+      state.a4BackSource = createVirtualBackCardCanvas();
+
+      // ========= Event Listeners: Mode & Uploads =========
+      tabSingle.addEventListener('click', function () { setMode('single'); });
+      tabA4.addEventListener('click', function () { setMode('a4'); });
+
+      loadSampleBtn.addEventListener('click', function () {
+        loadVirtualSampleForCurrentMode(true);
+      });
+
+      singleFileInput.addEventListener('change', function (e) {
+        var file = e.target.files && e.target.files[0];
+        readLocalImageFile(file, function (img, f) {
+          state.singleSource = img;
+          state.singleRotation = 0;
+          state.singleIsSample = false;
+          state.strokes.single = [];
+          singleDropZone.classList.add('has-file');
+          singleFileName.textContent = f.name;
+          singleFileHint.textContent = '原图尺寸 ' + img.naturalWidth + ' × ' + img.naturalHeight + ' · 纯本地加载';
+          baseDirty = true;
+          renderAll();
+          showToast('✅ 图片已在本地加载完成（0 网络请求）');
+        });
+      });
+
+      a4FrontInput.addEventListener('change', function (e) {
+        var file = e.target.files && e.target.files[0];
+        readLocalImageFile(file, function (img, f) {
+          if (state.a4IsSample) {
+            // Clear the opposite virtual sample card when user uploads their first real side
+            state.a4BackSource = null;
+            backFileName.textContent = '待上传国徽面';
+          }
+          state.a4FrontSource = img;
+          state.a4FrontRotation = 0;
+          state.a4IsSample = false;
+          frontDropZone.classList.add('has-file');
+          frontFileName.textContent = f.name;
+          baseDirty = true;
+          renderAll();
+          showToast('✅ 人像面已在本地载入');
+        });
+      });
+
+      a4BackInput.addEventListener('change', function (e) {
+        var file = e.target.files && e.target.files[0];
+        readLocalImageFile(file, function (img, f) {
+          if (state.a4IsSample) {
+            state.a4FrontSource = null;
+            frontFileName.textContent = '待上传人像面';
+          }
+          state.a4BackSource = img;
+          state.a4BackRotation = 0;
+          state.a4IsSample = false;
+          backDropZone.classList.add('has-file');
+          backFileName.textContent = f.name;
+          baseDirty = true;
+          renderAll();
+          showToast('✅ 国徽面已在本地载入');
+        });
+      });
+
+      // Drag and drop support
+      function bindDropZone(zoneEl, handler) {
+        zoneEl.addEventListener('dragover', function (e) {
+          e.preventDefault();
+          zoneEl.classList.add('dragover');
+        });
+        zoneEl.addEventListener('dragleave', function () {
+          zoneEl.classList.remove('dragover');
+        });
+        zoneEl.addEventListener('drop', function (e) {
+          e.preventDefault();
+          zoneEl.classList.remove('dragover');
+          var file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          if (file) handler(file);
+        });
+      }
+
+      bindDropZone(singleDropZone, function (file) {
+        readLocalImageFile(file, function (img, f) {
+          state.singleSource = img;
+          state.singleRotation = 0;
+          state.singleIsSample = false;
+          state.strokes.single = [];
+          singleDropZone.classList.add('has-file');
+          singleFileName.textContent = f.name;
+          singleFileHint.textContent = '原图尺寸 ' + img.naturalWidth + ' × ' + img.naturalHeight + ' · 纯本地加载';
+          baseDirty = true;
+          renderAll();
+        });
+      });
+
+      bindDropZone(frontDropZone, function (file) {
+        readLocalImageFile(file, function (img, f) {
+          if (state.a4IsSample) {
+            state.a4BackSource = null;
+            backFileName.textContent = '待上传国徽面';
+          }
+          state.a4FrontSource = img;
+          state.a4FrontRotation = 0;
+          state.a4IsSample = false;
+          frontDropZone.classList.add('has-file');
+          frontFileName.textContent = f.name;
+          baseDirty = true;
+          renderAll();
+        });
+      });
+
+      bindDropZone(backDropZone, function (file) {
+        readLocalImageFile(file, function (img, f) {
+          if (state.a4IsSample) {
+            state.a4FrontSource = null;
+            frontFileName.textContent = '待上传人像面';
+          }
+          state.a4BackSource = img;
+          state.a4BackRotation = 0;
+          state.a4IsSample = false;
+          backDropZone.classList.add('has-file');
+          backFileName.textContent = f.name;
+          baseDirty = true;
+          renderAll();
+        });
+      });
+
+      // Rotations & Filters
+      singleRotateBtn.addEventListener('click', function () {
+        state.singleRotation = (state.singleRotation + 90) % 360;
+        state.strokes.single = [];
+        baseDirty = true;
+        renderAll();
+      });
+
+      rotateFrontBtn.addEventListener('click', function () {
+        state.a4FrontRotation = (state.a4FrontRotation + 90) % 360;
+        baseDirty = true;
+        renderAll();
+      });
+
+      rotateBackBtn.addEventListener('click', function () {
+        state.a4BackRotation = (state.a4BackRotation + 90) % 360;
+        baseDirty = true;
+        renderAll();
+      });
+
+      bwFilterToggle.addEventListener('change', function () {
+        state.bwFilter = bwFilterToggle.checked;
+        baseDirty = true;
+        renderAll();
+      });
+
+      a4ScaleSelect.addEventListener('change', function () {
+        state.a4Scale = parseFloat(a4ScaleSelect.value) || 1;
+        state.strokes.a4 = [];
+        baseDirty = true;
+        renderAll();
+      });
+
+      // ========= Event Listeners: Watermark Controls =========
+      function syncActivePresetChip() {
+        var chips = presetChipsGroup.querySelectorAll('.preset-chip');
+        for (var i = 0; i < chips.length; i++) {
+          var isMatch = chips[i].getAttribute('data-text') === state.wmText;
+          chips[i].classList.toggle('active', isMatch);
+        }
+      }
+
+      wmTextInput.addEventListener('input', function () {
+        state.wmText = wmTextInput.value;
+        syncActivePresetChip();
+        renderAll();
+      });
+
+      presetChipsGroup.addEventListener('click', function (e) {
+        var btn = e.target.closest('.preset-chip');
+        if (!btn) return;
+        var text = btn.getAttribute('data-text');
+        state.wmText = text;
+        wmTextInput.value = text;
+        syncActivePresetChip();
+        renderAll();
+      });
+
+      wmDateCheckbox.addEventListener('change', function () {
+        state.wmWithDate = wmDateCheckbox.checked;
+        renderAll();
+      });
+
+      wmColorGroup.addEventListener('click', function (e) {
+        var btn = e.target.closest('.color-swatch');
+        if (!btn) return;
+        state.wmColor = btn.getAttribute('data-color');
+        var swatches = wmColorGroup.querySelectorAll('.color-swatch');
+        for (var i = 0; i < swatches.length; i++) {
+          var active = swatches[i] === btn;
+          swatches[i].classList.toggle('active', active);
+          swatches[i].setAttribute('aria-checked', active ? 'true' : 'false');
+        }
+        renderAll();
+      });
+
+      wmSizeSlider.addEventListener('input', function () {
+        state.wmSize = parseInt(wmSizeSlider.value, 10);
+        wmSizeVal.textContent = state.wmSize + 'px';
+        renderAll();
+      });
+
+      wmAlphaSlider.addEventListener('input', function () {
+        state.wmAlpha = parseFloat(wmAlphaSlider.value);
+        wmAlphaVal.textContent = state.wmAlpha.toFixed(2);
+        renderAll();
+      });
+
+      wmAngleSlider.addEventListener('input', function () {
+        state.wmAngle = parseInt(wmAngleSlider.value, 10);
+        wmAngleVal.textContent = state.wmAngle + '°';
+        renderAll();
+      });
+
+      wmGapSlider.addEventListener('input', function () {
+        state.wmGap = parseInt(wmGapSlider.value, 10);
+        wmGapVal.textContent = state.wmGap + 'px';
+        renderAll();
+      });
+
+      // ========= Event Listeners: Privacy Mosaic / Redaction Brush =========
+      function setBrushEnabled(enabled) {
+        state.brushEnabled = enabled;
+        mosaicToggleBtn.classList.toggle('active', enabled);
+        mosaicToggleBtn.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+        brushStateText.textContent = enabled ? '涂抹中（点击关闭）' : '点击开启';
+        mainCanvas.classList.toggle('brush-cursor', enabled);
+        brushActiveTip.classList.toggle('visible', enabled);
+      }
+
+      mosaicToggleBtn.addEventListener('click', function () {
+        setBrushEnabled(!state.brushEnabled);
+      });
+
+      exitBrushQuickBtn.addEventListener('click', function () {
+        setBrushEnabled(false);
+      });
+
+      brushTypeGroup.addEventListener('click', function (e) {
+        var btn = e.target.closest('.seg-btn');
+        if (!btn) return;
+        state.brushType = btn.getAttribute('data-btype');
+        var btns = brushTypeGroup.querySelectorAll('.seg-btn');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle('active', btns[i] === btn);
+        }
+        if (!state.brushEnabled) setBrushEnabled(true);
+      });
+
+      brushSizeGroup.addEventListener('click', function (e) {
+        var btn = e.target.closest('.seg-btn');
+        if (!btn) return;
+        state.brushSize = parseInt(btn.getAttribute('data-bsize'), 10);
+        var btns = brushSizeGroup.querySelectorAll('.seg-btn');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle('active', btns[i] === btn);
+        }
+        if (!state.brushEnabled) setBrushEnabled(true);
+      });
+
+      undoMosaicBtn.addEventListener('click', function () {
+        var arr = state.strokes[state.mode];
+        if (arr.length > 0) {
+          arr.pop();
+          renderAll();
+        }
+      });
+
+      clearMosaicBtn.addEventListener('click', function () {
+        state.strokes[state.mode] = [];
+        renderAll();
+      });
+
+      function clientToCanvasPoint(clientX, clientY) {
+        var rect = mainCanvas.getBoundingClientRect();
+        var scaleX = mainCanvas.width / rect.width;
+        var scaleY = mainCanvas.height / rect.height;
+        return {
+          x: (clientX - rect.left) * scaleX,
+          y: (clientY - rect.top) * scaleY
+        };
+      }
+
+      function getScaledBrushWidth() {
+        var scaleRef = Math.max(0.8, Math.max(mainCanvas.width, mainCanvas.height) / 1200);
+        return Math.round(state.brushSize * scaleRef);
+      }
+
+      function startDrawingStroke(clientX, clientY) {
+        if (!state.brushEnabled) return;
+        var pt = clientToCanvasPoint(clientX, clientY);
+        state.activeStroke = {
+          type: state.brushType,
+          size: getScaledBrushWidth(),
+          points: [pt]
+        };
+        renderAll();
+      }
+
+      function moveDrawingStroke(clientX, clientY) {
+        if (!state.brushEnabled || !state.activeStroke) return;
+        var pt = clientToCanvasPoint(clientX, clientY);
+        var pts = state.activeStroke.points;
+        var last = pts[pts.length - 1];
+        var dx = pt.x - last.x;
+        var dy = pt.y - last.y;
+        if (dx * dx + dy * dy >= 3) {
+          pts.push(pt);
+          renderAll();
+        }
+      }
+
+      function finishDrawingStroke() {
+        if (!state.activeStroke) return;
+        state.strokes[state.mode].push(state.activeStroke);
+        state.activeStroke = null;
+        renderAll();
+      }
+
+      // Mouse events on canvas
+      mainCanvas.addEventListener('mousedown', function (e) {
+        if (!state.brushEnabled || e.button !== 0) return;
+        e.preventDefault();
+        startDrawingStroke(e.clientX, e.clientY);
+      });
+
+      window.addEventListener('mousemove', function (e) {
+        if (!state.activeStroke) return;
+        moveDrawingStroke(e.clientX, e.clientY);
+      });
+
+      window.addEventListener('mouseup', function () {
+        if (state.activeStroke) finishDrawingStroke();
+      });
+
+      // Touch events on canvas (mobile & WeChat browser)
+      mainCanvas.addEventListener('touchstart', function (e) {
+        if (!state.brushEnabled || !e.touches || e.touches.length === 0) return;
+        e.preventDefault();
+        var t = e.touches[0];
+        startDrawingStroke(t.clientX, t.clientY);
+      }, { passive: false });
+
+      mainCanvas.addEventListener('touchmove', function (e) {
+        if (!state.brushEnabled || !state.activeStroke || !e.touches || e.touches.length === 0) return;
+        e.preventDefault();
+        var t = e.touches[0];
+        moveDrawingStroke(t.clientX, t.clientY);
+      }, { passive: false });
+
+      mainCanvas.addEventListener('touchend', function () {
+        if (state.activeStroke) finishDrawingStroke();
+      });
+
+      mainCanvas.addEventListener('touchcancel', function () {
+        if (state.activeStroke) finishDrawingStroke();
+      });
+
+      // ========= Export Actions & Modals =========
+      function openModal(el) {
+        el.classList.add('open');
+      }
+
+      function closeModal(el) {
+        el.classList.remove('open');
+      }
+
+      document.addEventListener('click', function (e) {
+        var closeBtn = e.target.closest('[data-close-modal]');
+        if (closeBtn) {
+          var targetId = closeBtn.getAttribute('data-close-modal');
+          var modal = document.getElementById(targetId);
+          if (modal) closeModal(modal);
+          return;
+        }
+        if (e.target.classList && e.target.classList.contains('modal-backdrop')) {
+          closeModal(e.target);
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeModal(saveImageModal);
+          closeModal(tipModal);
+        }
+      });
+
+      exportPngBtn.addEventListener('click', function () {
+        var prefix = state.mode === 'a4' ? '身份证A4复印件_防盗水印_' : '证件防盗水印_';
+        var fileName = prefix + TODAY_STR + '.png';
+
+        if (mainCanvas.toBlob) {
+          mainCanvas.toBlob(function (blob) {
+            if (!blob) return;
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = fileName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+            showToast('✅ 高清 PNG 已导出下载（纯本地合成，未上传任何服务器）');
+          }, 'image/png');
+        } else {
+          var dataUrl = mainCanvas.toDataURL('image/png');
+          var link = document.createElement('a');
+          link.href = dataUrl;
+          link.download = fileName;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          showToast('✅ 高清 PNG 已导出下载');
+        }
+      });
+
+      exportLongPressBtn.addEventListener('click', function () {
+        var dataUrl = mainCanvas.toDataURL('image/png');
+        longPressImg.src = dataUrl;
+        saveModalResText.textContent = mainCanvas.width + ' × ' + mainCanvas.height + ' px';
+        openModal(saveImageModal);
+      });
+
+      exportPrintBtn.addEventListener('click', function () {
+        var dataUrl = mainCanvas.toDataURL('image/png');
+        printTargetImg.onload = function () {
+          printTargetImg.onload = null;
+          window.print();
+        };
+        printTargetImg.src = dataUrl;
+      });
+
+      document.getElementById('headerTipBtn').addEventListener('click', function () {
+        openModal(tipModal);
+      });
+
+      document.getElementById('footerTipBtn').addEventListener('click', function () {
+        openModal(tipModal);
+      });
+
+      // Initial render
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
